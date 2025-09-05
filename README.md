@@ -1,70 +1,70 @@
-# Getting Started with Create React App
+﻿# 智能助手前端项目
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+这是一个仿照ChatGPT界面的智能助手前端项目，使用React + Redux构建。
 
-## Available Scripts
+## 功能特性
 
-In the project directory, you can run:
+-  ChatGPT风格的现代化界面
+-  实时聊天对话
+-  自动滚动到最新消息
+-  支持Enter键发送消息
+-  一键清空对话历史
+-  响应式设计，支持移动端
+-  使用Redux进行状态管理
 
-### `npm start`
+## 技术栈
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- React 19.1.1
+- Redux Toolkit
+- React Redux
+- Axios
+- Lucide React (图标库)
+- CSS3
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 安装和运行
 
-### `npm test`
+1. 安装依赖：
+```bash
+npm install
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+2. 启动开发服务器：
+```bash
+npm start
+```
 
-### `npm run build`
+3. 在浏览器中打开 http://localhost:3000
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 后端配置
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+应用会向以下URL发送消息：
+- 后端API: http://127.0.0.1:8088/sendmessage
+- 请求格式: POST
+- 请求体: { "message": "用户输入的消息" }
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 项目结构
 
-### `npm run eject`
+```
+src/
+ components/
+    ChatInterface.js    # 主聊天组件
+    ChatInterface.css   # 聊天界面样式
+ store/
+    store.js           # Redux store配置
+    chatSlice.js       # 聊天状态管理
+ App.js                 # 主应用组件
+ App.css               # 全局样式
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## 使用说明
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. 在输入框中输入你的消息
+2. 按Enter键或点击发送按钮发送消息
+3. 等待AI助手的回复
+4. 可以点击清空按钮重置对话历史
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 注意事项
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- 确保后端服务正在运行在 http://127.0.0.1:8088
+- 如果后端服务不可用，会显示错误提示
+- 支持多行文本输入（Shift+Enter换行，Enter发送）
